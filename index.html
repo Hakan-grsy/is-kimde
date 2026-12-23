@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İş Kimde? · Samsun</title>
+<meta name="description" content="Samsun'da mahallendeki sorunun hangi kurumun işi olduğunu bulur, dilekçeni hazırlar ve 30 günlük cevap süresini takip eder.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b4ea2'/%3E%3Ctext x='16' y='24' font-size='22' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3E?%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header class="ust">
+  <a class="marka" href="#bildir">İş Kimde?</a>
+  <nav aria-label="Bölümler">
+    <button type="button" data-sekme="bildir" aria-current="page">Bildir</button>
+    <button type="button" data-sekme="takip">Takip <span id="sayac" hidden></span></button>
+  </nav>
+</header>
+
+<main>
+  <section id="sekme-bildir">
+    <h1>Mahallendeki sorun kimin işi?</h1>
+    <p class="giris">Sorunu kendi cümlenle yaz. Sorumlu kurumu bulalım, dilekçeni hazırlayalım.</p>
+
+    <form id="form" novalidate>
+      <label for="metin">Sorun ne?</label>
+      <textarea id="metin" rows="3" maxlength="1000" placeholder="Sokak lambası iki haftadır yanmıyor, akşam karanlık."></textarea>
+      <div class="ornekler" id="ornekler" aria-label="Örnekler"></div>
+      <label for="ilce">İlçe</label>
+      <select id="ilce"><option value="">Seç</option></select>
+
+      <div id="sonuc" aria-live="polite"></div>
+
+      <fieldset id="bilgiler" hidden>
+        <legend>Dilekçe için gerekenler</legend>
+        <label for="yer">Sorunun yeri</label>
+        <input id="yer" maxlength="200" placeholder="Mahalle, sokak, en yakın bina no" autocomplete="off">
+        <label for="ad">Ad soyad</label>
+        <input id="ad" maxlength="80" autocomplete="name">
+        <label for="adres">İkamet ya da iş adresin</label>
+        <input id="adres" maxlength="250" autocomplete="street-address">
+        <p class="kucuk">Kanun ad soyad, imza ve adres ister. Bilgilerin bu tarayıcıdan çıkmaz.</p>
+        <button class="ana" type="submit">Dilekçeyi hazırla</button>
+        <ul id="hatalar" class="hatalar" role="alert"></ul>
+      </fieldset>
+    </form>
+
+    <section id="cikti" hidden aria-labelledby="ciktiBaslik">
+      <h2 id="ciktiBaslik">Dilekçen hazır</h2>
+      <pre id="kagit" tabindex="0"></pre>
+      <div class="dugmeler">
+        <button type="button" class="ana" id="yazdir">Yazdır</button>
+        <button type="button" id="kopyala">Metni kopyala</button>
+        <button type="button" id="takibeAl">Takibe al</button>
+      </div>
+    </section>
+  </section>
+
+  <section id="sekme-takip" hidden>
+    <h1>Başvuruların</h1>
+    <p class="giris">Kamu kurumları dilekçeye en geç 30 gün içinde gerekçeli cevap vermek zorunda (3071 s. Kanun m.7).</p>
+    <div id="liste"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Bilgilendirme amaçlıdır, resmî bir kurum uygulaması değildir. Can güvenliği varsa 112’yi ara.</p>
+</footer>
+<div id="bildirim" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
