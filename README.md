@@ -3,7 +3,7 @@
 Samsun'da mahallendeki bir sorunu kendi cümlenle yazarsın; uygulama işin hangi kurumda olduğunu bulur, dilekçeni hazırlar ve cevap süresini takip eder. YZM301 Ödev 3: Yeni Deprem Üretmek.
 
 - **Canlı:** https://hakan-grsy.github.io/is-kimde/
-- **Demo videosu:** _(eklenecek)_
+- **Demo videosu:** https://youtu.be/fIx5yASWvfo
 
 | Kurum | Dilekçe | Takip |
 |---|---|---|
